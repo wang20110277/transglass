@@ -5,14 +5,33 @@
 ## 里程碑总览
 
 ```
-v0.1 ─── v0.2 ─── v0.3 ─── v0.4 ─── v0.5 ──▶ v1.0 ──▶ v1.1+
-骨架     真连接   数据落地   双通道    场景化      对外发布   云端
-(当前)
+v0.1 ─── v0.2 ─── v0.3 ────── v0.4 ─── v0.5 ──▶ v1.0 ──▶ v1.1+
+骨架     真连接   Flutter化    双通道    场景化      对外发布   云端
+Termux   BLE      (当前)
 ```
 
 ---
 
-## v0.1 · UI 骨架（当前版本）
+## v0.3 · Flutter 化改造（当前版本）
+
+**目标：** 一套 Dart 公共层 + Android/iOS 双平台宿主，脱离 Termux 构建限制。
+
+- [x] 目录分层：`public/`（公共层，含入口）+ `android/` + `ios/`（平台宿主）
+- [x] 旧 Termux 原生实现归档（legacy_android/、legacy_build.sh）
+- [x] 四 Tab UI 移植（仪表盘/设备/内容/我的），主题色板与 v0.2 完全一致
+- [x] Widget 测试 4 用例通过（Tab 渲染/切换/进度行/键值行）
+- [x] 双语应用名（TransGlass / 传思眼镜）、图标、纯黑启动屏
+- [x] 退出按钮平台差异化（Android SystemNavigator / iOS 提示）
+- [ ] Android APK 装机自测
+- [ ] iOS 模拟器跑通（首次 pod install）
+
+**出口标准：** `flutter analyze` 0 error、`flutter test` 全绿、双平台 debug 构建成功可安装。
+
+**技术备注：** 构建机 macOS 13.7.8 只能运行 Flutter ≤3.24.5（更高版本 Dart VM 要求 macOS 14+），SDK 版本选择见 README「环境要求」。
+
+---
+
+## v0.1 · UI 骨架
 
 **目标：** 四 Tab 导航 + 仪表盘成型，可在真机验证视觉与交互框架。
 

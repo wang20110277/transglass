@@ -1,0 +1,24 @@
+name: transglass
+description: "传思眼镜 · 管理端 App(Glass Management Side App):设备管理、数据沉淀、内容投递。"
+publish_to: "none"
+version: 0.3.0+3
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # public/ 目录作为 package 根的一部分(公共层,全平台共享)
+  # import 路径形如 package:transglass/public/...
+  # (lib/ 是默认根,public/ 通过 include 额外暴露)

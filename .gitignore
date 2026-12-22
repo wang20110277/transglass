@@ -1,4 +1,29 @@
-node_modules/
-android/build/
-*.apk
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
 .DS_Store
+
+# node(旧构建辅助,保留忽略规则)
+node_modules/
+
+# 构建产物
+*.apk
+*.ipa
+legacy_android/build/
+
+# 符号链接
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release

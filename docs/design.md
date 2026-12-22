@@ -1,8 +1,34 @@
-# 传思眼镜 · 管理端 App 设计文档（v0.1）
+# 传思眼镜 · 管理端 App 设计文档（v0.3）
 
 > 配套文档：`roadmap.md`（迭代计划）
-> 当前状态：设计定稿，v0.1 骨架开发中
+> 当前状态：v0.3 Flutter 化改造完成
 > 项目代号 TransGlass · 管理端（GMSA：Glass Management Side App）
+
+---
+
+## 0. v0.3 架构变更（Flutter 化）
+
+**变更：** 项目从「Termux 纯命令行 Android 原生 Java」迁移为 **Flutter 多端工程**，目录按「公共/平台」分层：
+
+```
+public/   公共层（纯 Dart，全平台共享）：主题、组件、四 Tab 页面、应用入口 main.dart
+lib/      兼容占位 main.dart（analyzer 限制 lib 不能 import 包外相对路径，见 README）
+android/  Android 宿主（Gradle 标准工程，包名 com.trans.glass，minSdk 26）
+ios/      iOS 宿主（Xcode 工程，Bundle ID com.trans.glass）
+test/     Widget 测试（4 用例）
+```
+
+**入口约定（重要）：** 真正入口是 `public/main.dart`，运行/构建需 `-t public/main.dart` 指定（flutter run / build 均支持）。
+
+**迁移决策：**
+- 旧 Java 实现归档于 `legacy_android/` + `legacy_build.sh`，保留供参考，不再维护
+- UI 逻辑逐文件移植（MainActivity→HomeShell、BaseTabFragment 辅助方法→TgKit 组件、四个 Fragment→四个 Page）
+- 主题色板完全一致（纯黑 #000000 + 亮绿 #00D200 + 深灰卡片 #171717）
+- 构建链从 Termux aapt2/javac/d8 换为标准 Flutter 工具链（需要 Flutter SDK，不再依赖 Termux）
+- 退出按钮平台差异化：Android SystemNavigator.pop()，iOS 提示上滑退出（HIG）
+- versionName 对齐 v0.3
+
+**见原版本（v0.2 及之前）的 UI/业务设计细节，见文末「历史版本」节。**
 
 ---
 
@@ -96,13 +122,14 @@
 
 | 项 | 决策 | 理由 |
 |---|---|---|
-| 语言 | Java（现有构建链 javac→d8） | Termux 环境已验证可用；v0.4 评估 Kotlin |
-| UI | 原生 View + Fragment，不用 Jetpack | 无 Gradle，aapt2 链路对 Jetpack AAR 支持成本高 |
-| 数据 | SharedPreferences（v0.1）→ 自研 JSON 仓库 | 无 Room 依赖；v0.3 引入自研轻量 JSON 持久层 |
-| BLE | 系统 BluetoothLeScanner + BluetoothGatt | 无第三方库 |
-| 构建 | 现有 build.sh（javac→d8→aapt2→apksigner） | 已跑通 |
+| 框架 | Flutter（v0.3 起） | 一套 Dart 代码多端复用；iOS 端需求促使迁移 |
+| 语言 | Dart | Flutter 官方语言；旧 Java 实现归档 legacy_android/ |
+| UI | Flutter Widget（Material 3 基调 + 自绘底栏/卡片） | 保持 DZZ 风格纯黑绿主题 |
+| 数据 | v0.3 仍 Mock；v0.4 起自研 JSON 仓库 | 无重依赖；对应 roadmap 数据落地 |
+| BLE | 保留规划：插件 flutter_blue_plus（v0.4+） | 公共层定义协议抽象,平台层接入 |
+| 构建 | 标准Flutter 工具链（flutter build apk/ipa） | 已脱离 Termux 环境限制 |
 
-**约束（重要）：** 本项目在 Termux 里用纯命令行工具链构建，**无 Gradle、无 Maven 仓库、无 Jetpack**。所有页面用纯 Android Framework API 实现。这决定了架构必须保持"薄客户端"：复杂逻辑留在远期云端，本地只做状态与配置。
+**约束变更（重要）：** v0.2 及以前在 Termux 里用纯命令行工具链构建（无 Gradle）。v0.3 起改为标准 Flutter 工具链，构建机为 macOS（Xcode + Android SDK）。架构仍保持「薄客户端」：复杂逻辑留远期云端，本地只做状态与配置。
 
 ---
 
