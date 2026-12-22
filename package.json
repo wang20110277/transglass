@@ -1,0 +1,15 @@
+{
+  "name": "transglass",
+  "version": "0.2.0",
+  "description": "TransGlass 眼镜管理端 (com.trans.glass) 构建辅助",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@img/sharp-wasm32": "^0.35.6",
+    "sharp": "^0.35.6"
+  }
+}

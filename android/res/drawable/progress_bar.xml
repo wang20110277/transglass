@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 背景轨道 -->
+    <item android:id="@+id/track">
+        <shape><corners android:radius="3dp"/><solid android:color="#242424"/></shape>
+    </item>
+    <!-- 填充进度:代码中 ClipToOutline/缩放控制,这里仅作默认 -->
+    <item android:id="@+id/progress">
+        <clip>
+            <shape><corners android:radius="3dp"/><solid android:color="#00D200"/></shape>
+        </clip>
+    </item>
+</layer-list>

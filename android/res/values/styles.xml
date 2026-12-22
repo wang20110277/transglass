@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色无标题栏主题:黑色系统栏,内容铺满全屏,消除上下留白 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorPrimary">#0F7A3D</item>
+        <item name="android:colorAccent">#00D200</item>
+        <item name="android:colorControlActivated">#00D200</item>
+    </style>
+</resources>
